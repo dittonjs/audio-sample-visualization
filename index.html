@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sound Sampling Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Sound Sampling Visualizer</h1>
+    <p class="subtitle">
+      A continuous sine wave is measured (<em>sampled</em>) at evenly spaced moments in time.
+      If you don't sample fast enough, the samples trace out a <strong>different, lower</strong>
+      frequency than the original &mdash; an effect called <strong>aliasing</strong>.
+    </p>
+  </header>
+
+  <main>
+    <section class="canvas-wrap">
+      <canvas id="scope"></canvas>
+      <ul class="legend" aria-hidden="true">
+        <li><span class="swatch swatch-original"></span>Original signal</li>
+        <li><span class="swatch swatch-sample"></span>Samples</li>
+        <li><span class="swatch swatch-recon"></span>Reconstructed (what you hear)</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <div class="controls">
+        <div class="control">
+          <label for="freq">Signal frequency</label>
+          <div class="input-row">
+            <input type="range" id="freq" min="1" max="50" step="0.5" value="5" />
+            <output id="freqOut">5 Hz</output>
+          </div>
+        </div>
+
+        <div class="control">
+          <label for="rate">Sample rate</label>
+          <div class="input-row">
+            <input type="range" id="rate" min="1" max="100" step="1" value="40" />
+            <output id="rateOut">40 Hz</output>
+          </div>
+        </div>
+
+        <div class="control">
+          <label for="window">Time window</label>
+          <div class="input-row">
+            <input type="range" id="window" min="200" max="2000" step="50" value="1000" />
+            <output id="windowOut">1000 ms</output>
+          </div>
+        </div>
+
+        <fieldset class="toggles">
+          <legend>Show</legend>
+          <label><input type="checkbox" id="showOriginal" checked /> Original</label>
+          <label><input type="checkbox" id="showSamples" checked /> Samples</label>
+          <label><input type="checkbox" id="showRecon" checked /> Reconstruction</label>
+        </fieldset>
+
+        <div class="audio">
+          <button type="button" class="play-btn" id="playOriginal" data-voice="original">
+            <span class="play-icon">&#9654;</span>
+            <span class="play-text">Play original</span>
+          </button>
+          <button type="button" class="play-btn" id="playSampled" data-voice="sampled">
+            <span class="play-icon">&#9654;</span>
+            <span class="play-text">Play sampled</span>
+          </button>
+        </div>
+        <p class="audio-note">
+          Tones are pitch-shifted up &times;50 into the audible range; their ratio is
+          preserved, so the two buttons sound alike only when sampling is faithful.
+        </p>
+      </div>
+
+      <div class="readout" id="readout">
+        <div class="stat">
+          <span class="stat-label">Nyquist limit (rate &divide; 2)</span>
+          <span class="stat-value" id="nyquist">&mdash;</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Apparent frequency</span>
+          <span class="stat-value" id="apparent">&mdash;</span>
+        </div>
+        <div class="stat status" id="status">
+          <span class="stat-value" id="statusText">&mdash;</span>
+        </div>
+      </div>
+
+      <p class="hint">
+        Tip: keep the sample rate above twice the signal frequency to capture it faithfully.
+        Drag the sample rate below that threshold to watch aliasing appear.
+      </p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
